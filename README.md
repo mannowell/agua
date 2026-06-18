@@ -1,5 +1,11 @@
 # 💧 Água Mineral Oliveira
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26.svg?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6.svg?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![FontAwesome](https://img.shields.io/badge/FontAwesome-6.0-528DD7.svg?logo=fontawesome&logoColor=white)](https://fontawesome.com/)
+[![AOS](https://img.shields.io/badge/AOS-Animate%20On%20Scroll-29B6F6.svg)](https://michalsnik.github.io/aos/)
+
 **Água Mineral Oliveira** é uma landing page moderna e responsiva focada na venda e assinatura de planos de entrega de água mineral, projetada com foco no mercado de Portugal (preços em Euro, entregas em residências e escritórios). O design utiliza um esquema de cores institucional limpo (tons de azul pacífico e branco) para transmitir clareza, pureza e confiabilidade.
 
 ## 🚀 Funcionalidades da Página
@@ -32,5 +38,22 @@ A landing page foi desenvolvida sem dependências de compilação ou frameworks 
 - **Background Light (`--bg-light`):** `#f8fbff` (Branco Gelado)
 - **Destaque de Texto (`--text-dark`):** `#012a4a` (Marinho Noturno)
 
----
-*Landing page projetada para maximizar a conversão de pedidos de água via WhatsApp.*
+## 👤 Autor
+
+**Wellison Oliveira** ([@mannowell](https://github.com/mannowell))
+
+Landing page projetada para maximizar a conversão de pedidos de água via WhatsApp.
+
+## 📄 Licença
+
+Este projeto está licenciado sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Siga os passos abaixo:
+
+1. Faça um fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/MinhaFeature`)
+3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
+4. Push para a branch (`git push origin feature/MinhaFeature`)
+5. Abra um Pull Request
