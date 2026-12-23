@@ -1,5 +1,5 @@
 // Service worker: cache do esqueleto para uso offline (demo, sem pedidos).
-const CACHE = "agua-v1";
+const CACHE = "agua-v2";
 const SHELL = [".", "index.html", "styles.css", "manifest.webmanifest", "icon.svg",
   "js/app.js", "js/utils.js", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", (ev) => {

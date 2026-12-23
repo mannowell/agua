@@ -2,14 +2,109 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Distribuidor Oliveira — Água Mineral 20L (versão demonstrativa)</title>
 <meta name="description" content="Landing page demonstrativa do Distribuidor Oliveira: garrafão de água mineral de 20 litros. Preços, contactos e área de entrega por confirmar.">
-<meta name="theme-color" content="#01579b">
+<meta name="theme-color" content="#01497c">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --deep:#013a63;--primary:#01579b;--secondary:#0288d1;--sky:#4fc3f7;--foam:#e1f5fe;
+  --accent:#ef6c00;--ink:#16303f;--muted:#5b7484;--light:#eef7fc;
+  --radius:20px;--shadow:0 18px 40px rgba(1,58,99,.18);--shadow-sm:0 6px 18px rgba(1,58,99,.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Banner demo: mesma informação, leitura mais calma */
+.demo-banner{position:fixed;top:0;left:0;right:0;z-index:1001;background:rgba(255,243,224,.96);backdrop-filter:blur(6px);color:#5d3200;text-align:center;padding:9px 16px;font-size:.85rem;border-bottom:1px solid rgba(239,108,0,.35)}
+
+.slider{position:relative;width:100%;height:100dvh;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:84px 24px 76px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease,visibility .55s;overflow-y:auto}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:1}
+
+/* Hero: gradiente mais profundo + onda decorativa (só visual) */
+.hero{background:linear-gradient(160deg,var(--deep) 0%,var(--primary) 55%,var(--secondary) 100%);color:#fff}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,64 C240,110 480,10 720,54 C960,98 1200,30 1440,70 L1440,120 L0,120 Z' fill='%23ffffff' fill-opacity='0.14'/%3E%3Cpath d='M0,84 C260,120 520,40 780,76 C1040,112 1240,56 1440,90 L1440,120 L0,120 Z' fill='%23ffffff' fill-opacity='0.10'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.hero-content{max-width:680px;position:relative;z-index:1}
+.hero-icon{filter:drop-shadow(0 14px 28px rgba(0,0,0,.35));border-radius:26px}
+.eyebrow{display:inline-block;margin-top:22px;padding:5px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--foam)}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:16px 0 14px}
+.hero p{font-size:clamp(1.02rem,2.6vw,1.22rem);color:#e8f4fc;margin-bottom:16px}
+.note{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:10px 18px;font-size:.94rem!important;color:#fff!important}
+
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;letter-spacing:-.015em;line-height:1.18;margin-bottom:20px;color:var(--deep)}
+.titulo-garrafa{text-transform:uppercase;letter-spacing:.06em}
+.titulo-garrafa::after{content:"";display:block;width:64px;height:4px;margin:14px auto 0;border-radius:99px;background:linear-gradient(90deg,var(--secondary),var(--sky))}
+
+/* Produto: marcas como cartões, produto em destaque */
+.product-slide{background:linear-gradient(180deg,#fff 0%,var(--light) 100%)}
+.marcas-e-produto{display:flex;justify-content:center;align-items:stretch;gap:clamp(14px,3.5vw,36px);flex-wrap:wrap;width:100%;max-width:980px}
+.marca-container{display:flex;flex-direction:column;justify-content:center;gap:8px;flex:1 1 180px;max-width:240px;padding:26px 20px;background:#fff;border:1px solid rgba(1,87,155,.12);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.marca-nome{font-weight:800;color:var(--primary);font-size:1.18rem;line-height:1.3}
+.marca-nota{font-size:.82rem;color:var(--muted)}
+.product-card{display:flex;flex-direction:column;align-items:center;gap:16px;flex:1 1 260px;max-width:340px;padding:30px 26px;background:#fff;border-radius:24px;box-shadow:var(--shadow);border-top:6px solid var(--secondary)}
+.galao-centro{width:clamp(140px,28vw,190px);height:auto;border-radius:24px}
+.product-features{list-style:none;width:100%;text-align:left}
+.product-features li{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid rgba(1,87,155,.12);color:var(--ink);font-weight:600}
+.product-features li:last-child{border-bottom:none}
+
+/* Cobertura */
+.coverage-slide{background:var(--light)}
+.address-card{background:#fff;padding:34px 32px;border-radius:var(--radius);box-shadow:var(--shadow);max-width:600px;border-left:6px solid var(--secondary);text-align:left}
+.address-card p{margin-bottom:12px;font-size:1.05rem}
+.address-card p:last-child{margin-bottom:0;color:var(--muted)}
+
+/* Como pedir */
+.subtitle{color:var(--muted);margin:-8px 0 6px;font-size:1.02rem}
+.steps-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;width:100%;max-width:1040px;margin-top:24px}
+.step-card{background:#fff;padding:32px 22px 28px;border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid rgba(1,87,155,.1);display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .25s ease,box-shadow .25s ease}
+.step-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step-number{display:flex;align-items:center;justify-content:center;width:54px;height:54px;background:linear-gradient(145deg,#fff3e0,#ffe0b2);border-radius:50%;font-size:1.5rem;font-weight:800;color:var(--accent)}
+.step-card h3{color:var(--deep);font-size:1.12rem}
+.step-card p{color:var(--muted);font-size:.96rem}
+
+/* Preparar pedido */
+.contact-slide{background:linear-gradient(160deg,var(--deep) 0%,var(--primary) 60%,var(--secondary) 100%);color:#fff}
+.contact-slide h2{color:#fff}
+.contact-content{max-width:620px;width:100%;display:flex;flex-direction:column;align-items:center;gap:18px}
+.contact-content>p{color:#e8f4fc}
+.qty-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 16px}
+.qty-row button{width:46px;height:46px;border-radius:50%;border:none;background:#fff;color:var(--primary);font-size:1.45rem;font-weight:700;line-height:1;cursor:pointer;transition:transform .15s ease}
+.qty-row button:hover{transform:scale(1.07)}
+.qty-row label{font-weight:700}
+.qty-row input{width:72px;padding:10px;border:none;border-radius:12px;font-size:1.15rem;font-weight:700;text-align:center;color:var(--deep)}
+#resumo{width:100%;max-width:480px;padding:16px;border:none;border-radius:16px;font:inherit;font-size:.96rem;line-height:1.55;resize:vertical;color:var(--ink);box-shadow:var(--shadow)}
+.btn{padding:15px 36px;border-radius:999px;border:none;background:linear-gradient(145deg,#fb8c00,var(--accent));color:#fff;font-weight:800;font-size:1.02rem;cursor:pointer;box-shadow:0 10px 24px rgba(239,108,0,.4);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(239,108,0,.45)}
+#copiar-feedback{min-height:1.6em;font-size:.95rem;color:var(--foam)}
+
+/* Navegação */
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:999;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(1,58,99,.45);backdrop-filter:blur(6px);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;transition:background .2s ease}
+.nav-arrow:hover{background:rgba(1,58,99,.7)}
+#prev{left:14px}#next{right:14px}
+.slider-indicators{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:999;background:rgba(1,58,99,.35);backdrop-filter:blur(6px);padding:9px 14px;border-radius:999px}
+.indicator{width:11px;height:11px;border-radius:50%;border:none;background:rgba(255,255,255,.55);cursor:pointer;padding:0;transition:all .25s ease}
+.indicator.active{background:#fff;width:28px;border-radius:99px}
+
+@media (max-width:768px){
+  .slide{justify-content:flex-start;padding:92px 18px 88px}
+  .hero,.contact-slide{justify-content:center}
+  .nav-arrow{width:42px;height:42px}
+  #prev{left:8px}#next{right:8px}
+  .marca-container{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .slide,.step-card,.btn,.qty-row button{transition:none}
+}
+</style>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
+<script defer src="https://mannostats.duckdns.org/script.js" data-website-id="a30544e9-beed-440d-bf39-98184a6dce24"></script>
 </head>
 <body>
 <p class="demo-banner">Versão demonstrativa — preços, contactos, horário e área de entrega <strong>por confirmar</strong>. Nenhum pedido é enviado por esta página.</p>
@@ -30,6 +125,7 @@
   <section class="slide hero active" id="home">
     <div class="hero-content">
       <img class="hero-icon" src="icon.svg" alt="" width="96" height="96">
+      <br><span class="eyebrow">Distribuidor Oliveira</span>
       <h1>Água Mineral Oliveira</h1>
       <p>Garrafão de 20 litros. Landing page de portfólio do Distribuidor Oliveira, originalmente pensada para a Cidade Operária, São Luís — MA.</p>
       <p class="note">Contacto atual por confirmar — por isso não há botão de WhatsApp nesta versão.</p>
@@ -46,8 +142,8 @@
       <div class="product-card">
         <img class="galao-centro" src="icon.svg" alt="Ilustração de gota de água (foto do produto por confirmar)" width="180" height="180">
         <ul class="product-features">
-          <li>Capacidade: 20 litros</li>
-          <li>Preço: por confirmar</li>
+          <li><span>Capacidade</span><span>20 litros</span></li>
+          <li><span>Preço</span><span>por confirmar</span></li>
         </ul>
       </div>
       <div class="marca-container">
@@ -93,6 +189,89 @@
   </section>
 </main>
 
-<script type="module" src="js/app.js"></script>
+<script>
+// Mesma lógica da página atual (slider, teclado, swipe, quantidade, copiar resumo).
+const SLIDE_IDS = ["home", "produto", "cobertura", "como-pedir", "pedido"];
+const nextIndex = (c, t) => (t <= 0 ? 0 : (((c + 1) % t) + t) % t);
+const prevIndex = (c, t) => (t <= 0 ? 0 : (((c - 1) % t) + t) % t);
+const slideIndexFromHash = (h) => { const i = SLIDE_IDS.indexOf(String(h || "").replace(/^#/, "")); return i === -1 ? 0 : i; };
+const clampQuantity = (v) => { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? Math.min(99, Math.max(1, n)) : 1; };
+const buildOrderSummary = (q) => { const qty = clampQuantity(q); return [
+  "Pedido — Distribuidor Oliveira (versão demonstrativa)",
+  `${qty} ${qty === 1 ? "garrafão" : "garrafões"} de água mineral de 20 litros`,
+  "Preço: por confirmar",
+  "Contacto e entrega: por confirmar",
+].join("\n"); };
+
+const slides = [...document.querySelectorAll(".slide")];
+const indicators = [...document.querySelectorAll(".indicator")];
+const status = document.getElementById("slide-status");
+let current = slideIndexFromHash(window.location.hash);
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === index);
+    slide.setAttribute("aria-hidden", String(i !== index));
+    slide.inert = i !== index;
+  });
+  indicators.forEach((dot, i) => {
+    dot.classList.toggle("active", i === index);
+    dot.setAttribute("aria-current", i === index ? "true" : "false");
+  });
+  if (status) status.textContent = `Slide ${index + 1} de ${slides.length}`;
+  history.replaceState(null, "", `#${SLIDE_IDS[index]}`);
+}
+
+document.getElementById("next").addEventListener("click", () => showSlide(nextIndex(current, slides.length)));
+document.getElementById("prev").addEventListener("click", () => showSlide(prevIndex(current, slides.length)));
+indicators.forEach((dot, i) => dot.addEventListener("click", () => showSlide(i)));
+
+document.addEventListener("keydown", (event) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+  if (event.key === "ArrowRight") showSlide(nextIndex(current, slides.length));
+  if (event.key === "ArrowLeft") showSlide(prevIndex(current, slides.length));
+});
+
+let touchStartX = null;
+document.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+document.addEventListener("touchend", (e) => {
+  if (touchStartX === null) return;
+  const diff = touchStartX - e.changedTouches[0].screenX;
+  touchStartX = null;
+  if (Math.abs(diff) < 50) return;
+  showSlide(diff > 0 ? nextIndex(current, slides.length) : prevIndex(current, slides.length));
+}, { passive: true });
+
+const qtyInput = document.getElementById("quantidade");
+const summary = document.getElementById("resumo");
+const feedback = document.getElementById("copiar-feedback");
+
+function refreshSummary() {
+  qtyInput.value = String(clampQuantity(qtyInput.value));
+  summary.value = buildOrderSummary(qtyInput.value);
+}
+document.getElementById("menos").addEventListener("click", () => { qtyInput.value = String(clampQuantity(Number(qtyInput.value) - 1)); refreshSummary(); });
+document.getElementById("mais").addEventListener("click", () => { qtyInput.value = String(clampQuantity(Number(qtyInput.value) + 1)); refreshSummary(); });
+qtyInput.addEventListener("change", refreshSummary);
+
+document.getElementById("copiar").addEventListener("click", async () => {
+  refreshSummary();
+  try {
+    await navigator.clipboard.writeText(summary.value);
+    feedback.textContent = "Resumo copiado. Nenhum pedido foi enviado — contactos por confirmar.";
+  } catch {
+    summary.select();
+    feedback.textContent = "Não foi possível copiar automaticamente; o resumo está selecionado para copiar manualmente. Nenhum pedido foi enviado.";
+  }
+});
+
+refreshSummary();
+showSlide(current);
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+</script>
 </body>
 </html>
